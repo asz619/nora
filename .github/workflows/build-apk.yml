@@ -29,7 +29,7 @@ jobs:
       # Folder android/ dibuat otomatis di server, jadi tidak perlu Android Studio di komputer.
       - name: Siapkan project Android
         run: |
-          flutter create --platforms=android --org com.jogjahumaniora --project-name nora .
+          flutter create --platforms=android --org com.norajurnal --project-name nora .
           rm -rf test
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's|android:label="nora"|android:label="Nora"|' "$M"

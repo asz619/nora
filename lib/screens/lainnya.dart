@@ -158,7 +158,7 @@ class LainnyaScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Nora', style: Theme.of(context).textTheme.titleLarge),
-                        Text('by Jogja Humaniora · Ruang cerita pelajar Indonesia',
+                        Text('Ruang cerita pelajar Indonesia',
                             style: TextStyle(fontSize: 12, color: cs.outline)),
                       ],
                     ),

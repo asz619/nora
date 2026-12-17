@@ -2,7 +2,7 @@
 
 Berlaku sejak: 17 Desember 2026
 
-Nora adalah aplikasi jurnal dari Jogja Humaniora.
+Nora adalah aplikasi jurnal untuk pelajar Indonesia.
 
 ## Data yang disimpan
 
@@ -26,4 +26,4 @@ Nora dirancang untuk pelajar. Karena tidak ada data yang dikumpulkan, tidak ada 
 
 ## Kontak
 
-Pertanyaan tentang privasi: [isi email resmi Jogja Humaniora].
+Pertanyaan tentang privasi: [isi email resmi Nora].

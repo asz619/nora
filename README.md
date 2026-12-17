@@ -1,4 +1,4 @@
-# Nora by Jogja Humaniora
+# Nora
 
 Aplikasi jurnal berbahasa Indonesia untuk pelajar SMA dan mahasiswa. Versi ini adalah MVP sesuai roadmap bulan 3–4 di dokumen konsep: **sepenuhnya offline**, semua data hanya tersimpan di HP pengguna.
 
@@ -18,7 +18,7 @@ Keamanan dan keselamatan:
 
 ## Belum ada di versi ini
 
-Sesuai konsep, fitur berikut menunggu backend/server: cadangan cloud, Circle, Ruang Humaniora, cek orisinalitas, Teman Refleksi AI, Jurnal Suara, Premium/pembayaran, Rekap Semester untuk Instagram, ekspor PDF, foto di jurnal, dan pengingat harian (notifikasi).
+Sesuai konsep, fitur berikut menunggu backend/server: cadangan cloud, Circle, ruang berbagi tulisan publik, cek orisinalitas, Teman Refleksi AI, Jurnal Suara, Premium/pembayaran, Rekap Semester untuk Instagram, ekspor PDF, foto di jurnal, dan pengingat harian (notifikasi).
 
 ## Struktur
 
@@ -52,6 +52,6 @@ Untuk rilis Play Store, isi secret `KEYSTORE_PASSWORD` dan `KEY_ALIAS`, jalankan
 
 ## Sebelum rilis
 
-- Application ID sekarang `com.jogjahumaniora.nora`. ID ini tidak bisa diganti setelah upload pertama.
+- Application ID sementara `com.norajurnal.nora` (nama brand belum final). Ganti `--org` di `build-apk.yml` setelah brand diputuskan, karena ID ini tidak bisa diganti setelah upload pertama.
 - Ikon aplikasi: taruh folder `mipmap-*` di `grafis/android-res/`. Bila folder itu ada, workflow menyalinnya otomatis.
 - Pengguna SMA umumnya di bawah 18 tahun. Periksa kewajiban UU PDP dan kebijakan *Families* Google Play sebelum rilis publik.

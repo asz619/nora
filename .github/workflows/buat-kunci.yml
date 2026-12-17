@@ -27,7 +27,7 @@ jobs:
           keytool -genkeypair -keystore upload-keystore.jks -storetype PKCS12 \
             -keyalg RSA -keysize 2048 -validity 10000 -alias "${KEY_ALIAS:-upload}" \
             -storepass "$KEYSTORE_PASSWORD" -keypass "$KEYSTORE_PASSWORD" \
-            -dname "CN=Nora, O=Jogja Humaniora, C=ID"
+            -dname "CN=Nora, O=Nora, C=ID"
           base64 -w0 upload-keystore.jks > KEYSTORE_BASE64.txt
 
       - uses: actions/upload-artifact@v4

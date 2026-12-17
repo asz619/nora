@@ -102,7 +102,7 @@ String sandikan(String pin) {
   var h = BigInt.parse('cbf29ce484222325', radix: 16);
   final prime = BigInt.parse('100000001b3', radix: 16);
   final mask = (BigInt.one << 64) - BigInt.one;
-  for (final c in 'nora-jogja-humaniora:$pin'.codeUnits) {
+  for (final c in 'nora-jurnal:$pin'.codeUnits) {
     h = ((h ^ BigInt.from(c)) * prime) & mask;
   }
   return h.toRadixString(16);
