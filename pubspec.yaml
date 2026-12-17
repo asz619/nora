@@ -1,7 +1,7 @@
 name: nora
-description: Nora, ruang cerita pelajar Indonesia.
+description: Jurnal ilmiah terbuka untuk siswa SMA, mahasiswa, dan umum.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+1
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  path_provider: ^2.1.4
+  supabase_flutter: ^2.8.0
 
 flutter:
   uses-material-design: true

@@ -13,6 +13,9 @@ jobs:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'upload' }}
+      # Alamat dan anon key proyek Supabase (Settings > API). Anon key memang boleh ada di aplikasi.
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +36,9 @@ jobs:
           rm -rf test
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's|android:label="nora"|android:label="Nora"|' "$M"
-          # Nora berjalan offline, jadi tidak perlu izin internet.
+          # Izin internet untuk terhubung ke Supabase.
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' "$M"
+          grep -q 'permission.INTERNET' "$M" || { echo "Izin INTERNET gagal dipasang"; exit 1; }
           cat "$M"
           # Ikon aplikasi (opsional): taruh hasil generator di grafis/android-res.
           if [ -d grafis/android-res ]; then cp -r grafis/android-res/. android/app/src/main/res/; fi
@@ -55,9 +60,9 @@ jobs:
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
 
       # Nomor build naik otomatis setiap kali workflow jalan (syarat upload ke Play Store).
-      - run: flutter build apk --release --build-number ${{ github.run_number }}
+      - run: flutter build apk --release --build-number ${{ github.run_number }} --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
 
-      - run: flutter build appbundle --release --build-number ${{ github.run_number }}
+      - run: flutter build appbundle --release --build-number ${{ github.run_number }} --dart-define=SUPABASE_URL=$SUPABASE_URL --dart-define=SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY
 
       # Artifact hanya disimpan 3 hari karena kuota penyimpanan GitHub terbatas (dipakai bersama semua repo).
       # File .aab inilah yang diunggah ke Play Console.

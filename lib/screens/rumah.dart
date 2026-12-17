@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import 'belajar.dart';
-import 'hari_ini.dart';
-import 'kalender.dart';
-import 'lainnya.dart';
+import '../db.dart';
+import 'akun.dart';
+import 'naskah_daftar.dart';
+import 'pustaka.dart';
+import 'review.dart';
 
-/// Kerangka utama dengan empat tab. IndexedStack menjaga timer Pomodoro tetap jalan saat pindah tab.
+/// Kerangka utama setelah masuk. Tab Review hanya muncul untuk reviewer.
 class Rumah extends StatefulWidget {
   const Rumah({super.key});
 
@@ -14,25 +15,65 @@ class Rumah extends StatefulWidget {
 }
 
 class _RumahState extends State<Rumah> {
+  Profil? _profil;
+  String? _galat;
   int _tab = 0;
 
   @override
+  void initState() {
+    super.initState();
+    _muat();
+  }
+
+  Future<void> _muat() async {
+    try {
+      final p = await Data.profilSaya();
+      if (mounted) setState(() => _profil = p);
+    } catch (e) {
+      if (mounted) setState(() => _galat = pesanGalat(e));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final p = _profil;
+    if (p == null) {
+      return Scaffold(
+        body: Center(
+          child: _galat == null
+              ? const CircularProgressIndicator()
+              : Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    Text(_galat!, textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                        onPressed: () {
+                          setState(() => _galat = null);
+                          _muat();
+                        },
+                        child: const Text('Coba lagi')),
+                  ]),
+                ),
+        ),
+      );
+    }
+
+    final halaman = <(String, IconData, Widget)>[
+      ('Naskahku', Icons.edit_document, NaskahDaftarScreen(profil: p)),
+      if (p.reviewer) ('Review', Icons.rate_review_outlined, const ReviewScreen()),
+      ('Literatur', Icons.search, const PustakaScreen()),
+      ('Akun', Icons.person_outline, AkunScreen(profil: p, onUbah: _muat)),
+    ];
+    final i = _tab.clamp(0, halaman.length - 1);
+
     return Scaffold(
-      body: IndexedStack(
-        index: _tab,
-        children: const [HariIniScreen(), KalenderScreen(), BelajarScreen(), LainnyaScreen()],
-      ),
+      appBar: AppBar(title: Text(halaman[i].$1 == 'Naskahku' ? namaAplikasi : halaman[i].$1)),
+      body: IndexedStack(index: i, children: [for (final h in halaman) h.$3]),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.edit_note_outlined), selectedIcon: Icon(Icons.edit_note), label: 'Hari Ini'),
-          NavigationDestination(
-              icon: Icon(Icons.calendar_month_outlined), selectedIcon: Icon(Icons.calendar_month), label: 'Kalender'),
-          NavigationDestination(icon: Icon(Icons.timer_outlined), selectedIcon: Icon(Icons.timer), label: 'Belajar'),
-          NavigationDestination(icon: Icon(Icons.more_horiz), label: 'Lainnya'),
-        ],
+        selectedIndex: i,
+        onDestinationSelected: (x) => setState(() => _tab = x),
+        destinations: [for (final h in halaman) NavigationDestination(icon: Icon(h.$2), label: h.$1)],
       ),
     );
   }

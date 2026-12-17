@@ -1,29 +1,31 @@
-# Kebijakan Privasi Nora
+# Kebijakan Privasi
 
-Berlaku sejak: 17 Desember 2026
+Berlaku sejak: [tanggal rilis]
 
-Nora adalah aplikasi jurnal untuk pelajar Indonesia.
+Aplikasi ini adalah platform penulisan, review, dan penerbitan karya tulis ilmiah.
 
-## Data yang disimpan
+## Data yang kami simpan
 
-Tulisan jurnal, mood, agenda, catatan belajar, surat masa depan, dan nama panggilan yang kamu isi **hanya disimpan di perangkatmu**. Versi ini tidak memakai internet, tidak membuat akun, dan tidak mengirim data apa pun ke server kami atau pihak ketiga.
+- **Akun**: email, nama, jenis penulis (siswa SMA, mahasiswa, umum), dan sekolah/kampus/instansi.
+- **Naskah**: isi naskah beserta riwayat versinya. Riwayat ini dipakai sebagai bukti bahwa naskah ditulis sendiri.
+- **Review**: nilai, catatan, dan keputusan reviewer.
 
-## PIN
+Data disimpan di server Supabase.
 
-PIN disimpan di perangkat dalam bentuk sandi satu arah. Bila PIN lupa, kami tidak dapat membukanya, karena kami tidak memiliki salinan datamu.
+## Siapa yang bisa melihat
 
-## Cadangan
-
-Fitur "Salin cadangan" menyalin datamu sebagai teks ke papan klip. Ke mana teks itu kamu tempel sepenuhnya menjadi keputusanmu.
+- Naskah yang belum terbit hanya bisa dilihat penulisnya dan reviewer yang ditugaskan. Reviewer tidak melihat nama penulis.
+- Naskah yang diterima diterbitkan untuk umum beserta nama penulis.
+- Isi naskah dibandingkan secara otomatis dengan naskah lain untuk cek keaslian.
 
 ## Menghapus data
 
-Hapus entri satu per satu di aplikasi, atau hapus aplikasi/data aplikasi dari pengaturan HP untuk menghapus semuanya.
+Naskah berstatus draf bisa dihapus sendiri di aplikasi. Untuk menghapus akun, hubungi kami. Artikel yang sudah terbit tetap tersimpan sebagai arsip publikasi ilmiah.
 
-## Anak di bawah 18 tahun
+## Pengguna di bawah 18 tahun
 
-Nora dirancang untuk pelajar. Karena tidak ada data yang dikumpulkan, tidak ada data anak yang kami proses. Bila fitur online ditambahkan, kebijakan ini akan diperbarui dan persetujuan orang tua akan diminta sesuai UU Pelindungan Data Pribadi.
+Siswa di bawah 18 tahun sebaiknya mendaftar dengan sepengetahuan orang tua atau guru pembimbing.
 
 ## Kontak
 
-Pertanyaan tentang privasi: [isi email resmi Nora].
+[email resmi]
