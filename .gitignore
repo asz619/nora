@@ -1,0 +1,13 @@
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+.vscode/
+*.jks
+*.keystore
+key.properties
+*.p12
+*.pem
+*.b64.txt
